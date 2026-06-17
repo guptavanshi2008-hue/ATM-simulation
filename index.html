@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container1_1">
+        <h1>WELCOME TO ATM</h1>
+    </div>
+    <div class="container1_2">
+        <div class="c1_2_1">
+            <input type="password" id="pin" placeholder="Enter Pin">
+        </div>
+
+        <div class="c1_2_2">
+            <button onclick="checkPin()">Submit</button>
+        </div>
+        <p id="message"></p>
+    </div>
+
+    <div id="options" style="display:none;">
+        <button onclick="withdrawMoney()">Withdraw</button>
+        <button onclick="depositMoney()">Deposit</button>
+    </div>
+        
+    <script>
+        var password = 1234;
+        var balance = 100000;
+        var attempts = 0;
+
+       function checkPin() {
+            var pin = document.getElementById("pin").value;
+
+            if (pin == password) {
+                document.getElementById("message").innerHTML =
+                "Welcome to PNB ATM! Current Balance: ₹" + balance;
+
+                document.getElementById("options").style.display = "block";
+            }
+            else {
+                attempts++;
+
+                if (attempts >= 3) {
+                    document.getElementById("message").innerHTML =
+                    "Your account has been blocked! Try again after 24 hours.";
+
+                    document.querySelector(".c1_2_2 button").disabled = true;
+                }
+                else {
+                    document.getElementById("message").innerHTML =
+                    "Wrong PIN! Attempts Left: " + (3 - attempts);
+                }
+            }
+        }
+
+        function withdrawMoney() {
+            var amount = parseInt(prompt("Enter amount to withdraw"));
+
+            if (amount <= balance) {
+                balance -= amount;
+                document.getElementById("message").innerHTML =
+                "₹" + amount + " withdrawn successfully.<br>Balance: ₹" + balance;
+            }
+            else {
+                document.getElementById("message").innerHTML =
+                "Insufficient Balance!";
+            }
+        }
+
+        function depositMoney() {
+            var amount = parseInt(prompt("Enter amount to deposit"));
+
+            balance += amount;
+
+            document.getElementById("message").innerHTML =
+            "₹" + amount + " deposited successfully.<br>Balance: ₹" + balance;
+        }
+    </script>
+
+</body>
+</html>
